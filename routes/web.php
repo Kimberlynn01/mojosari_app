@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GuestController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,92 +19,42 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // });
 
+// Route For Admin
 
-// dashboard pages
-Route::get('/', function () {
-    return redirect()->route('ecommerce');
-})->name('dashboard');
+Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(function () {
+    // Dashboard Page
+    Route::get('/', function () {
+        return view('pages.dashboard.ecommerce');
+    })->name('index');
+    // UMKM Page
+    // Actifity Page
+    // Facility Page
+    // Contributor Page
+    // Government Page
+    // Gallery Page
 
-Route::get('/ecommerce', function () {
-    return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
-})->name('ecommerce');
 
-// calendar pages
-Route::get('/calendar', function () {
-    return view('pages.calendar', ['title' => 'Calendar']);
-})->name('calendar');
+    Route::post('/logout', [AuthController::class, "logout"])->name('logout');
 
-// profile pages
-Route::get('/profile', function () {
-    return view('pages.profile', ['title' => 'Profile']);
-})->name('profile');
+});
 
-// form pages
-Route::get('/form-elements', function () {
-    return view('pages.forms.form-elements', ['title' => 'Form Elements']);
-})->name('form-elements');
 
-// tables pages
-Route::get('/basic-tables', function () {
-    return view('pages.tables.basic-tables', ['title' => 'Basic Tables']);
-})->name('basic-tables');
+// Route For Guest
 
-// pages
-Route::get('/blank', function () {
-    return view('pages.pages.blank', ['title' => 'Blank']);
-})->name('blank');
+Route::prefix('/')->middleware('guest')->name('guest.')->group(function () {
+    // 404
+    Route::fallback(function () {
+        return view('pages.errors.error-404');
+    });
 
-// error pages
-Route::get('/error-404', function () {
-    return view('pages.errors.error-404', ['title' => 'Error 404']);
-})->name('error-404');
+    // Guest Page
+    Route::get('/', [GuestController::class, 'index'])->name('index');
 
-// chart pages
-Route::get('/line-chart', function () {
-    return view('pages.chart.line-chart', ['title' => 'Line Chart']);
-})->name('line-chart');
-
-Route::get('/bar-chart', function () {
-    return view('pages.chart.bar-chart', ['title' => 'Bar Chart']);
-})->name('bar-chart');
-
-// authentication pages
-Route::get('/signin', function () {
-    return view('pages.auth.signin', ['title' => 'Sign In']);
-})->name('signin');
-
-Route::get('/signup', function () {
-    return view('pages.auth.signup', ['title' => 'Sign Up']);
-})->name('signup');
-
-Route::post('/logout', function () {
-    return redirect()->route('signin');
-})->name('logout');
-
-// ui elements pages
-Route::get('/alerts', function () {
-    return view('pages.ui-elements.alerts', ['title' => 'Alerts']);
-})->name('alerts');
-
-Route::get('/avatars', function () {
-    return view('pages.ui-elements.avatars', ['title' => 'Avatars']);
-})->name('avatars');
-
-Route::get('/badge', function () {
-    return view('pages.ui-elements.badge', ['title' => 'Badges']);
-})->name('badge');
-
-Route::get('/buttons', function () {
-    return view('pages.ui-elements.buttons', ['title' => 'Buttons']);
-})->name('buttons');
-
-Route::get('/images', function () {
-    return view('pages.ui-elements.images', ['title' => 'Images']);
-})->name('images');
-
-Route::get('/videos', function () {
-    return view('pages.ui-elements.videos', ['title' => 'Videos']);
-})->name('videos');
-
-// legacy URLs
-Route::redirect('/badges', '/badge');
+    // Authentication Page
+    Route::prefix('admin')->name('auth.')->group(function() {
+        // Login Page
+        Route::get('/login', [AuthController::class, "index"])->name('login');
+        Route::post('/login', [AuthController::class, "login"])->name('login.post');
+        Route::get('/reset-password', [AuthController::class, "reset"])->name('reset');
+    });
+});
