@@ -23,7 +23,7 @@ class UmkmStoreRequest extends FormRequest
             'instagram_url' => 'nullable|url|max:255',
             'phone' => 'nullable|string|max:20',
             'images' => 'nullable|array',
-            'images.*' => 'image|max:20480',
+            'images.*' => 'image|mimes:jpeg,png,jpg|max:20480',
         ];
     }
 
@@ -46,7 +46,7 @@ class UmkmStoreRequest extends FormRequest
     {
         return [
             'phone.regex' => 'No. telepon harus berupa angka 8-15 digit.',
-            
+
         ];
     }
 }

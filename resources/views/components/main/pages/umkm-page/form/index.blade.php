@@ -111,7 +111,7 @@
 
         <x-ui.field>
             <x-ui.field.label for="images">Gambar (maks. 20MB per file)</x-ui.field.label>
-            <x-ui.file-input name="images[]" id="images" accept="image/*" multiple />
+            <x-ui.file-input name="images[]" id="images" accept="image/jpeg,image/png,image/jpg" multiple />
             @error('images')
                 <p class="{{ $error }}">{{ $message }}</p>
             @enderror
