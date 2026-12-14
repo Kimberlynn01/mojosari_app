@@ -31,10 +31,10 @@
 
     <div id="alert-area" class="space-y-3 px-5 sm:px-6">
         @if (session('success'))
-            <x-main.pages.umkm-page.alert type="success" title="Berhasil" :message="session('success')" />
+            <x-main.pages.alert type="success" title="Berhasil" :message="session('success')" />
         @endif
         @if (session('error'))
-            <x-main.pages.umkm-page.alert type="error" title="Gagal" :message="session('error')" />
+            <x-main.pages.alert type="error" title="Gagal" :message="session('error')" />
         @endif
     </div>
 
@@ -89,13 +89,13 @@
 </template>
 
 <template id="tpl-alert-success">
-    <x-main.pages.umkm-page.alert type="success" title="" message="" />
+    <x-main.pages.alert type="success" title="" message="" />
 </template>
 <template id="tpl-alert-error">
-    <x-main.pages.umkm-page.alert type="error" title="" message="" />
+    <x-main.pages.alert type="error" title="" message="" />
 </template>
 <template id="tpl-alert-confirm">
-    <x-main.pages.umkm-page.alert type="warning" title="" message="">
+    <x-main.pages.alert type="warning" title="" message="">
         <div class="flex flex-wrap items-center gap-2">
             <button type="button"
                 class="alert-cancel rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/5">Batal</button>
@@ -103,5 +103,5 @@
                 class="alert-confirm rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60">Ya,
                 Hapus</button>
         </div>
-    </x-main.pages.umkm-page.alert>
+    </x-main.pages.alert>
 </template>

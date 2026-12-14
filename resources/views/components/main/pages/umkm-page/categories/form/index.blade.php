@@ -4,14 +4,13 @@
 @endphp
 
 @if ($errors->any())
-    <x-main.pages.umkm-page.alert type="error" title="Validasi gagal" message="Periksa kembali isian berikut:"
-        class="mb-5">
+    <x-main.pages.alert type="error" title="Validasi gagal" message="Periksa kembali isian berikut:" class="mb-5">
         <ul class="list-disc space-y-1 pl-5">
             @foreach ($errors->all() as $err)
                 <li>{{ $err }}</li>
             @endforeach
         </ul>
-    </x-main.pages.umkm-page.alert>
+    </x-main.pages.alert>
 @endif
 
 <form

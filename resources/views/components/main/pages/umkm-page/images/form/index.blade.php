@@ -3,14 +3,13 @@
 @php $error = 'mt-1 text-xs text-red-500'; @endphp
 
 @if ($errors->any())
-    <x-main.pages.umkm-page.alert type="error" title="Validasi gagal" message="Periksa kembali isian berikut:"
-        class="mb-5">
+    <x-main.pages.alert type="error" title="Validasi gagal" message="Periksa kembali isian berikut:" class="mb-5">
         <ul class="list-disc space-y-1 pl-5">
             @foreach ($errors->all() as $err)
                 <li>{{ $err }}</li>
             @endforeach
         </ul>
-    </x-main.pages.umkm-page.alert>
+    </x-main.pages.alert>
 @endif
 
 <form action="{{ route('dashboard.umkm.images.update', $umkm->id) }}" method="POST" enctype="multipart/form-data"
@@ -20,7 +19,6 @@
 
     <div class="space-y-5">
         <div>
-            <p class="text-sm text-gray-500 dark:text-gray-400">UMKM</p>
             <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">{{ $umkm->name }}</h3>
         </div>
 

@@ -20,16 +20,16 @@ class UMKMController extends Controller
     }
 
     public function datatable()
-{
-    return DataTables::of(Umkm::query()->with(['category', 'images'])->latest('id'))
-        ->addIndexColumn()
-        ->addColumn('category', fn ($row) => $row->category?->name ?? '-')
-        ->addColumn('image_paths', fn ($row) => $row->images->pluck('image')->values()->all())
-        ->filterColumn('category', function ($query, $keyword) {
-            $query->whereHas('category', fn ($q) => $q->where('name', 'like', "%{$keyword}%"));
-        })
-        ->make(true);
-}
+    {
+        return DataTables::of(Umkm::query()->with(['category', 'images'])->latest('id'))
+            ->addIndexColumn()
+            ->addColumn('category', fn ($row) => $row->category?->name ?? '-')
+            ->addColumn('image_paths', fn ($row) => $row->images->pluck('image')->values()->all())
+            ->filterColumn('category', function ($query, $keyword) {
+                $query->whereHas('category', fn ($q) => $q->where('name', 'like', "%{$keyword}%"));
+            })
+            ->make(true);
+    }
 
     public function create()
     {

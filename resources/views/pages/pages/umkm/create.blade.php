@@ -7,4 +7,3 @@
         <x-main.pages.umkm-page.form :action="route('dashboard.umkm.store')" :categories="$categories" />
     </div>
 @endsection
-

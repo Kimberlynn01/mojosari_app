@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Dashboard\ActivityCategoriesController;
+use App\Http\Controllers\Dashboard\ActivityController;
+use App\Http\Controllers\Dashboard\ActivityImagesController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\UMKMController;
 use Illuminate\Support\Facades\Route;
@@ -38,7 +41,6 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
         Route::patch('update/{id}', [UMKMController::class, 'update'])->name('update');
         Route::delete('delete', [UMKMController::class, 'delete'])->name('delete');
 
-        // Prefix Kategori UMKM
         Route::prefix('categories')->name('categories.')->group(function() {
             Route::get('/', [UMKMCategoriesController::class, 'categories'])->name('index');
             Route::get('datatable', [UMKMCategoriesController::class, 'categoriesDatatable'])->name('datatable');
@@ -52,11 +54,39 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
         Route::prefix('images')->name('images.')->group(function() {
             Route::get('/', [UMKMImagesController::class, 'images'])->name('index');
             Route::get('datatable', [UMKMImagesController::class, 'imagesDatatable'])->name('datatable');
-            Route::get('edit/{id}', [UMKMImagesController::class, 'imagesEdit'])->name('edit');   // {id} = umkm_id
+            Route::get('edit/{id}', [UMKMImagesController::class, 'imagesEdit'])->name('edit');
             Route::patch('update/{id}', [UMKMImagesController::class, 'imagesUpdate'])->name('update');
         });
     });
     // Actifity Page
+    Route::prefix('activity')->name('activity.')->group(function() {
+        Route::get('/', [ActivityController::class, 'index'])->name('index');
+        Route::get('datatable', [ActivityController::class, 'datatable'])->name('datatable');
+        Route::get('create', [ActivityController::class, 'create'])->name('create');
+        Route::post('store', [ActivityController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [ActivityController::class, 'edit'])->name('edit');
+        Route::patch('update/{id}', [ActivityController::class, 'update'])->name('update');
+        Route::delete('delete', [ActivityController::class, 'delete'])->name('delete');
+
+        Route::prefix('categories')->name('categories.')->group(function() {
+            Route::get('/', [ActivityCategoriesController::class, 'categories'])->name('index');
+            Route::get('datatable', [ActivityCategoriesController::class, 'categoriesDatatable'])->name('datatable');
+            Route::get('create', [ActivityCategoriesController::class, 'categoriesCreate'])->name('create');
+            Route::post('store', [ActivityCategoriesController::class, 'categoriesStore'])->name('store');
+            Route::get('edit/{id}', [ActivityCategoriesController::class, 'categoriesEdit'])->name('edit');
+            Route::patch('update/{id}', [ActivityCategoriesController::class, 'categoriesUpdate'])->name('update');
+            Route::delete('delete', [ActivityCategoriesController::class, 'categoriesDelete'])->name('delete');
+        });
+
+        Route::prefix('images')->name('images.')->group(function() {
+            Route::get('/', [ActivityImagesController::class, 'images'])->name('index');
+            Route::get('datatable', [ActivityImagesController::class, 'imagesDatatable'])->name('datatable');
+            Route::get('edit/{id}', [ActivityImagesController::class, 'imagesEdit'])->name('edit');
+            Route::patch('update/{id}', [ActivityImagesController::class, 'imagesUpdate'])->name('update');
+        });
+    });
+
+
     // Facility Page
     // Contributor Page
     // Government Page
