@@ -10,79 +10,40 @@ class MenuHelper
             [
                 'icon' => 'dashboard',
                 'name' => 'Dashboard',
+                'path' => route('dashboard.index'),
+            ],
+            [
+                'icon' => 'pages',
+                'name' => 'Kelola UMKM',
                 'subItems' => [
-                    ['name' => 'Ecommerce', 'path' => '/ecommerce'],
+                    ['name' => 'Umkm', 'path' => route('dashboard.umkm.index'), 'except' => [
+    route('dashboard.umkm.categories.index'),
+    route('dashboard.umkm.images.index'),
+]],
+['name' => 'Kategori', 'path' => route('dashboard.umkm.categories.index')],
+['name' => 'Image', 'path' => route('dashboard.umkm.images.index')],
                 ],
+            ],
+
+            [
+                'icon' => 'forms',
+                'name' => 'Kelola Fasilitas',
+                'path' => '/dashboard/fasilitas',
+            ],
+            [
+                'icon' => 'maps',
+                'name' => 'Kelola Profil',
+                'path' => '',
             ],
             [
                 'icon' => 'calendar',
-                'name' => 'Calendar',
-                'path' => '/calendar',
-            ],
-            [
-                'icon' => 'user-profile',
-                'name' => 'User Profile',
-                'path' => '/profile',
-            ],
-            [
-                'name' => 'Forms',
-                'icon' => 'forms',
-                'subItems' => [
-                    ['name' => 'Form Elements', 'path' => '/form-elements', 'pro' => false],
-                ],
-            ],
-            [
-                'name' => 'Tables',
-                'icon' => 'tables',
-                'subItems' => [
-                    ['name' => 'Basic Tables', 'path' => '/basic-tables', 'pro' => false],
-                ],
-            ],
-            [
-                'name' => 'Pages',
-                'icon' => 'pages',
-                'subItems' => [
-                    ['name' => 'Blank Page', 'path' => '/blank', 'pro' => false],
-                    ['name' => '404 Error', 'path' => '/error-404', 'pro' => false],
-                ],
+                'name' => 'Kelola Kegiatan',
+                'path' => '',
             ],
         ];
     }
 
-    public static function getOthersItems()
-    {
-        return [
-            [
-                'icon' => 'charts',
-                'name' => 'Charts',
-                'new' => true,
-                'subItems' => [
-                    ['name' => 'Line Chart', 'path' => '/line-chart', 'pro' => false],
-                    ['name' => 'Bar Chart', 'path' => '/bar-chart', 'pro' => false],
-                ],
-            ],
-            [
-                'icon' => 'ui-elements',
-                'name' => 'UI Elements',
-                'subItems' => [
-                    ['name' => 'Alerts', 'path' => '/alerts', 'pro' => false],
-                    ['name' => 'Avatar', 'path' => '/avatars', 'pro' => false],
-                    ['name' => 'Badge', 'path' => '/badge', 'pro' => false],
-                    ['name' => 'Buttons', 'path' => '/buttons', 'pro' => false],
-                    ['name' => 'Images', 'path' => '/images', 'pro' => false],
-                    ['name' => 'Videos', 'path' => '/videos', 'pro' => false],
-                ],
-            ],
-            [
-                'icon' => 'authentication',
-                'name' => 'Authentication',
-                'subItems' => [
-                    ['name' => 'Sign In', 'path' => '/signin', 'pro' => false],
-                    ['name' => 'Sign Up', 'path' => '/signup', 'pro' => false],
-                ],
-            ],
-        ];
-    }
+
 
     public static function getMenuGroups()
     {
@@ -90,10 +51,6 @@ class MenuHelper
             [
                 'title' => 'Menu',
                 'items' => self::getMainNavItems(),
-            ],
-            [
-                'title' => 'Others',
-                'items' => self::getOthersItems(),
             ],
         ];
     }

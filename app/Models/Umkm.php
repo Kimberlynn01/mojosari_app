@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,10 +16,12 @@ class Umkm extends Model
     protected $fillable = [
         "umkm_category_id",
         "name",
+        "seller_name",
         "description",
         "address",
         "maps_url",
         "instagram_url",
+        "phone",
     ];
 
 
@@ -31,5 +34,10 @@ class Umkm extends Model
     public function images() : HasMany
     {
         return $this->hasMany(UmkmImages::class, "umkm_id");
+    }
+
+    protected function imagePaths(): Attribute
+    {
+        return Attribute::get(fn () => $this->images->pluck('image')->values()->all());
     }
 }

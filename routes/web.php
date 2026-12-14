@@ -1,8 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\UMKMController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GuestController;
+use App\Http\Controllers\Dashboard\UMKMCategoriesController;
+use App\Http\Controllers\Dashboard\UMKMImagesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,10 +27,35 @@ use App\Http\Controllers\GuestController;
 
 Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(function () {
     // Dashboard Page
-    Route::get('/', function () {
-        return view('pages.dashboard.ecommerce');
-    })->name('index');
+    Route::get('/', [DashboardController::class, 'index'])->name('index');
     // UMKM Page
+    Route::prefix('umkm')->name('umkm.')->group(function() {
+        Route::get('/', [UMKMController::class, 'index'])->name('index');
+        Route::get('datatable', [UMKMController::class, 'datatable'])->name('datatable');
+        Route::get('create', [UMKMController::class, 'create'])->name('create');
+        Route::post('store', [UMKMController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [UMKMController::class, 'edit'])->name('edit');
+        Route::patch('update/{id}', [UMKMController::class, 'update'])->name('update');
+        Route::delete('delete', [UMKMController::class, 'delete'])->name('delete');
+
+        // Prefix Kategori UMKM
+        Route::prefix('categories')->name('categories.')->group(function() {
+            Route::get('/', [UMKMCategoriesController::class, 'categories'])->name('index');
+            Route::get('datatable', [UMKMCategoriesController::class, 'categoriesDatatable'])->name('datatable');
+            Route::get('create', [UMKMCategoriesController::class, 'categoriesCreate'])->name('create');
+            Route::post('store', [UMKMCategoriesController::class, 'categoriesStore'])->name('store');
+            Route::get('edit/{id}', [UMKMCategoriesController::class, 'categoriesEdit'])->name('edit');
+            Route::patch('update/{id}', [UMKMCategoriesController::class, 'categoriesUpdate'])->name('update');
+            Route::delete('delete', [UMKMCategoriesController::class, 'categoriesDelete'])->name('delete');
+        });
+
+        Route::prefix('images')->name('images.')->group(function() {
+            Route::get('/', [UMKMImagesController::class, 'images'])->name('index');
+            Route::get('datatable', [UMKMImagesController::class, 'imagesDatatable'])->name('datatable');
+            Route::get('edit/{id}', [UMKMImagesController::class, 'imagesEdit'])->name('edit');   // {id} = umkm_id
+            Route::patch('update/{id}', [UMKMImagesController::class, 'imagesUpdate'])->name('update');
+        });
+    });
     // Actifity Page
     // Facility Page
     // Contributor Page
