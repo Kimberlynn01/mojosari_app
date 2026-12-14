@@ -17,18 +17,24 @@ class MenuHelper
                 'name' => 'Kelola UMKM',
                 'subItems' => [
                     ['name' => 'Umkm', 'path' => route('dashboard.umkm.index'), 'except' => [
-    route('dashboard.umkm.categories.index'),
-    route('dashboard.umkm.images.index'),
-]],
-['name' => 'Kategori', 'path' => route('dashboard.umkm.categories.index')],
-['name' => 'Image', 'path' => route('dashboard.umkm.images.index')],
+                    route('dashboard.umkm.categories.index'),
+                    route('dashboard.umkm.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.umkm.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.umkm.images.index')],
                 ],
             ],
-
             [
                 'icon' => 'forms',
-                'name' => 'Kelola Fasilitas',
-                'path' => '/dashboard/fasilitas',
+                'name' => 'Kelola Aktifitas',
+                'subItems' => [
+                    ['name' => 'Aktifitas', 'path' => route('dashboard.activity.index'), 'except' => [
+                    route('dashboard.activity.categories.index'),
+                    route('dashboard.activity.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.activity.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.activity.images.index')],
+                ],
             ],
             [
                 'icon' => 'maps',
