@@ -26,10 +26,8 @@ class GalleryStoreRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'required|filled|string',
             'event_date' => 'required|date',
-            'images' => 'required|array',
-            'images.*' => 'image|max:20480',
-            'deleted_images' => 'required|array',
-            'deleted_images.*' => 'integer',
+            'image' => 'required',
+            'deleted_image' => 'nullable|array',
         ];
     }
 
@@ -39,9 +37,8 @@ class GalleryStoreRequest extends FormRequest
             'title' => 'Nama Gambar dibutuhkan',
             'description' => 'Nama Deskripsi dibutuhkan',
             'event_date' => 'Tanggal Event/Acara dibutuhkan',
-            'images' => 'gambar',
-            'images.*' => 'gambar',
-            'deleted_images' => 'gambar yang dihapus',
+            'image' => 'gambar',
+            'deleted_image' => 'gambar yang dihapus',
         ];
     }
 }

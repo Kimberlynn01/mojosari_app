@@ -132,10 +132,10 @@ $(() => {
 });
 
 function renderImage(path) {
-    if (!path) {
-        return '<span class="text-sm text-gray-400">Belum ada gambar</span>';
-    }
-    return `<img src="${BASE_URL}storage/${path}" alt="Gallery" loading="lazy" class="size-12 rounded-lg border border-gray-200 object-cover dark:border-gray-700" />`;
+    const placeholder = `${BASE_URL}assets/images/logo/placeholder.jpeg`;
+    const src = path ? `${BASE_URL}storage/${path}` : placeholder;
+
+    return `<img src="${src}" onerror="this.onerror=null;this.src='${placeholder}';" alt="Gallery" loading="lazy" class="size-12 rounded-lg border border-gray-200 object-cover dark:border-gray-700" />`;
 }
 
 function formatTanggalIndo(dateStr) {

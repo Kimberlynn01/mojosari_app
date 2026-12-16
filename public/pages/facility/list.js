@@ -147,27 +147,24 @@ $(() => {
     });
 });
 
-function renderImages(images) {
-    const list = Array.isArray(images) ? images : Object.values(images ?? {});
+function renderImages(paths) {
+    const list = Array.isArray(paths) ? paths : Object.values(paths ?? {});
+    if (!list.length)
+        return '<span class="text-sm text-gray-400">Belum ada gambar</span>';
 
-    if (!list.length) {
-        return '<span class="text-sm text-gray-400">-</span>';
-    }
-
+    const placeholder = `${BASE_URL}assets/images/logo/placeholder.jpeg`;
     const max = 3;
     const shown = list
         .slice(0, max)
-        .map(
-            (path) =>
-                `<img src="${BASE_URL}storage/${path}" alt="" loading="lazy" class="size-10 rounded-full border-2 border-white object-cover dark:border-gray-900" />`,
-        )
+        .map((p) => {
+            const src = p ? `${BASE_URL}storage/${p}` : placeholder;
+            return `<img src="${src}" onerror="this.onerror=null;this.src='${placeholder}';" alt="" loading="lazy" class="size-10 rounded-full border-2 border-white object-cover dark:border-gray-900" />`;
+        })
         .join("");
-
     const extra =
         list.length > max
             ? `<span class="flex size-10 items-center justify-center rounded-full border-2 border-white bg-gray-100 text-xs font-medium text-gray-600 dark:border-gray-900 dark:bg-gray-800 dark:text-gray-300">+${list.length - max}</span>`
             : "";
-
     return `<div class="flex -space-x-2">${shown}${extra}</div>`;
 }
 

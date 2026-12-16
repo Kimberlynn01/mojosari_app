@@ -154,13 +154,14 @@ function renderImages(paths) {
     if (!list.length)
         return '<span class="text-sm text-gray-400">Belum ada gambar</span>';
 
+    const placeholder = `${BASE_URL}assets/images/logo/placeholder.jpeg`;
     const max = 3;
     const shown = list
         .slice(0, max)
-        .map(
-            (p) =>
-                `<img src="${BASE_URL}storage/${p}" alt="" loading="lazy" class="size-10 rounded-full border-2 border-white object-cover dark:border-gray-900" />`,
-        )
+        .map((p) => {
+            const src = p ? `${BASE_URL}storage/${p}` : placeholder;
+            return `<img src="${src}" onerror="this.onerror=null;this.src='${placeholder}';" alt="" loading="lazy" class="size-10 rounded-full border-2 border-white object-cover dark:border-gray-900" />`;
+        })
         .join("");
     const extra =
         list.length > max
