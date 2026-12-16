@@ -26,7 +26,7 @@ class MenuHelper
             ],
             [
                 'icon' => 'forms',
-                'name' => 'Kelola Aktifitas',
+                'name' => 'Kelola Kegiatan',
                 'subItems' => [
                     ['name' => 'Aktifitas', 'path' => route('dashboard.activity.index'), 'except' => [
                     route('dashboard.activity.categories.index'),
@@ -55,8 +55,8 @@ class MenuHelper
             ],
             [
                 'icon' => 'calendar',
-                'name' => 'Kelola Kegiatan',
-                'path' => '',
+                'name' => 'Kelola Gallery',
+                'path' => route('dashboard.gallery.index'),
             ],
         ];
     }

@@ -64,9 +64,15 @@ $(() => {
                     "px-4 py-3 text-start text-sm font-medium whitespace-nowrap text-gray-800 dark:text-white/90",
             },
             {
-                data: "desciption",
+                data: "description",
                 className:
                     "px-4 py-3 text-start text-sm font-medium whitespace-nowrap text-gray-800 dark:text-white/90",
+                render: (data, type) => {
+                    if (type === "display" && data && data.length > 17) {
+                        return `<span title="${data}">${data.substring(0, 17)}...</span>`;
+                    }
+                    return data ?? "-";
+                },
             },
             {
                 data: "image_paths",

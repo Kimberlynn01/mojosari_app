@@ -13,6 +13,7 @@ use App\Http\Controllers\Dashboard\UMKMCategoriesController;
 use App\Http\Controllers\Dashboard\UMKMImagesController;
 use App\Http\Controllers\Dashboard\FacilityCategoriesController;
 use App\Http\Controllers\Dashboard\FacilityImagesController;
+use App\Http\Controllers\Dashboard\GalleryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -119,7 +120,18 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
     });
     // Contributor Page
     // Government Page
+
     // Gallery Page
+    Route::prefix('gallery')->name('gallery.')->group(function() {
+        Route::get('/', [GalleryController::class, 'index'])->name('index');
+        Route::get('datatable', [GalleryController::class, 'datatable'])->name('datatable');
+        Route::get('create', [GalleryController::class, 'create'])->name('create');
+        Route::post('store', [GalleryController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [GalleryController::class, 'edit'])->name('edit');
+        Route::patch('update/{id}', [GalleryController::class, 'update'])->name('update');
+        Route::delete('delete', [GalleryController::class, 'delete'])->name('delete');
+
+    });
 
 
     Route::post('/logout', [AuthController::class, "logout"])->name('logout');

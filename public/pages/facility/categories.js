@@ -57,7 +57,7 @@ $(() => {
                     "px-4 py-3 text-start text-sm text-gray-700 dark:text-gray-400",
                 render: (d) => {
                     const text = d ?? "-";
-                    return text.length > 60 ? text.slice(0, 60) + "…" : text;
+                    return text.length > 17 ? text.slice(0, 17) + "…" : text;
                 },
             },
             {

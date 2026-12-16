@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class FacilityImageUpdateRequest extends FormRequest
+class FacilityImageManageRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,19 @@ class FacilityImageUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'images' => 'nullable|array',
+            'images.*' => 'image|max:20480',
+            'deleted_images' => 'nullable|array',
+            'deleted_images.*' => 'integer',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'images' => 'gambar',
+            'images.*' => 'gambar',
+            'deleted_images' => 'gambar yang dihapus',
         ];
     }
 }
