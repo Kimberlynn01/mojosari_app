@@ -37,6 +37,18 @@ class MenuHelper
                 ],
             ],
             [
+                'icon' => 'tables',
+                'name' => 'Kelola Fasilitas',
+                'subItems' => [
+                    ['name' => 'Fasilitas', 'path' => route('dashboard.facility.index'), 'except' => [
+                    route('dashboard.facility.categories.index'),
+                    route('dashboard.facility.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.facility.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.facility.images.index')],
+                ],
+            ],
+            [
                 'icon' => 'maps',
                 'name' => 'Kelola Profil',
                 'path' => '',

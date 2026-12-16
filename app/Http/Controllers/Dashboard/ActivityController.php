@@ -95,7 +95,7 @@ class ActivityController extends Controller
             return;
         }
         foreach ($request->file('images') as $file) {
-            $activity->images()->create(['image' => $file->store('umkm', 'public')]);
+            $activity->images()->create(['image' => $file->store('activity', 'public')]);
         }
     }
 }
