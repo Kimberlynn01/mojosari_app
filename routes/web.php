@@ -14,6 +14,9 @@ use App\Http\Controllers\Dashboard\UMKMImagesController;
 use App\Http\Controllers\Dashboard\FacilityCategoriesController;
 use App\Http\Controllers\Dashboard\FacilityImagesController;
 use App\Http\Controllers\Dashboard\GalleryController;
+use App\Http\Controllers\Dashboard\InsitutionController;
+use App\Http\Controllers\Dashboard\ProfileController;
+use Symfony\Component\HttpKernel\Profiler\Profile;
 
 /*
 |--------------------------------------------------------------------------
@@ -118,8 +121,18 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
             Route::patch('update/{id}', [FacilityImagesController::class, 'imagesUpdate'])->name('update');
         });
     });
-    // Contributor Page
-    // Government Page
+
+    // Institution Page
+    Route::prefix('struktural')->name('structural.')->group(function () {
+        Route::get('/', [InsitutionController::class, 'index'])->name('index');
+        Route::get('/datatable', [InsitutionController::class, 'datatable'])->name('datatable');
+        Route::get('/create', [InsitutionController::class, 'create'])->name('create');
+        Route::post('/store', [InsitutionController::class, 'store'])->name('store');
+        Route::get('/edit/{id}', [InsitutionController::class, 'edit'])->name('edit');
+        Route::patch('/update/{id}', [InsitutionController::class, 'update'])->name('update');
+        Route::delete('/delete', [InsitutionController::class, 'delete'])->name('delete');
+    });
+
 
     // Gallery Page
     Route::prefix('gallery')->name('gallery.')->group(function() {
@@ -130,7 +143,11 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
         Route::get('edit/{id}', [GalleryController::class, 'edit'])->name('edit');
         Route::patch('update/{id}', [GalleryController::class, 'update'])->name('update');
         Route::delete('delete', [GalleryController::class, 'delete'])->name('delete');
+    });
 
+    // User Profile
+    Route::prefix('/profile')->name('profile.')->group(function() {
+        Route::get('/', [ProfileController::class, 'index'])->name('index');
     });
 
 

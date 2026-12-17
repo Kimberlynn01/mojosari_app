@@ -7,7 +7,6 @@
             <h3 class="mb-5 text-lg font-semibold text-gray-800 lg:mb-7 dark:text-white/90">Profile</h3>
             <div class="space-y-6">
                 <x-main.profile.personal-information />
-                <x-main.profile.address />
                 <x-main.profile.security />
                 <x-main.profile.danger />
             </div>

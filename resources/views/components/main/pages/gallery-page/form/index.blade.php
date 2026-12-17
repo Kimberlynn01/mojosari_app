@@ -4,6 +4,8 @@
     $error = 'mt-1 text-xs text-red-500';
     $isEdit = !is_null($gallery);
     $action = $isEdit ? route('dashboard.gallery.update', $gallery->id) : route('dashboard.gallery.store');
+    $placeholder = asset('assets/images/logo/placeholder.jpeg');
+    $eventDate = old('event_date', optional($gallery?->event_date)->format('Y-m-d') ?? '');
 @endphp
 
 @if ($errors->any())
@@ -42,18 +44,17 @@
             @enderror
         </x-ui.field>
 
-
         <x-ui.field>
-            <x-ui.field.label for="date">Tanggal Acara / Gambar</x-ui.field.label>
+            <x-ui.field.label for="event_date">Tanggal Acara / Gambar</x-ui.field.label>
             <div class="relative" x-init="window.flatpickr($el.querySelector('input'), {
                 mode: 'single',
                 dateFormat: 'Y-m-d',
                 altInput: true,
                 altFormat: 'd F Y',
-                defaultDate: '{{ old('event_date', $gallery->event_date ?? '') }}'
+                defaultDate: '{{ $eventDate }}'
             })">
                 <x-ui.input type="text" name="event_date" id="event_date" placeholder="Pilih tanggal"
-                    value="{{ old('event_date', $gallery->event_date ?? '') }}" class="pe-10" />
+                    value="{{ $eventDate }}" class="pe-10" />
                 <span
                     class="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">
                     <x-svg.calendar class="size-5" />
@@ -68,7 +69,8 @@
             <x-ui.field>
                 <x-ui.field.label>Gambar saat ini</x-ui.field.label>
                 <div class="w-48 rounded-lg border border-gray-200 p-2 dark:border-gray-700">
-                    <img src="{{ asset('storage/' . $gallery->image) }}" alt="{{ $gallery->title }}"
+                    <img src="{{ asset('storage/' . $gallery->image) }}"
+                        onerror="this.onerror=null;this.src='{{ $placeholder }}';" alt="{{ $gallery->title }}"
                         class="h-28 w-full rounded object-cover">
                 </div>
             </x-ui.field>

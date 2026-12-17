@@ -49,12 +49,18 @@ class MenuHelper
                 ],
             ],
             [
-                'icon' => 'maps',
-                'name' => 'Kelola Profil',
-                'path' => '',
+                'icon' => 'user-profile',
+                'name' => 'Kelola Pejabat',
+                'subItems' => [
+                    ['name' => 'Struktural', 'path' => route('dashboard.structural.index'), 'except' => [
+
+                ]],
+                // ['name' => 'Pejabat', 'path' => route('dashboard.structural.categories.index')],
+                ],
             ],
+
             [
-                'icon' => 'calendar',
+                'icon' => 'layout',
                 'name' => 'Kelola Gallery',
                 'path' => route('dashboard.gallery.index'),
             ],

@@ -11,11 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('government', function (Blueprint $table) {
+        Schema::create('institutions', function (Blueprint $table) {
             $table->id();
             $table->string("name");
             $table->string("position");
-            $table->string("region");
             $table->string("photo");
             $table->string("maps_url")->nullable();
             $table->timestamps();
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('government');
+        Schema::dropIfExists('institutions');
     }
 };
