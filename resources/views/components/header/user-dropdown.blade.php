@@ -1,7 +1,7 @@
 <x-ui.dropdown-menu>
     <x-ui.dropdown-menu.trigger class="dropdown-toggle flex items-center text-gray-700 dark:text-gray-400">
-        <span class="me-3 h-11 w-11 overflow-hidden rounded-lg">
-            <img width="44" height="44" src="/assets/images/user/owner.png" alt="User" />
+        <span class="me-3 h-11 w-11 overflow-hidden rounded-4xl">
+            <img width="44" height="44" src="{{ asset('storage/' . Auth::user()->profile) }}" alt="User" />
         </span>
 
         <span class="me-1 block text-sm font-medium">{{ Auth::user()->name }}</span>
