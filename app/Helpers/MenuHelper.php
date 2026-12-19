@@ -17,28 +17,52 @@ class MenuHelper
                 'name' => 'Kelola UMKM',
                 'subItems' => [
                     ['name' => 'Umkm', 'path' => route('dashboard.umkm.index'), 'except' => [
-    route('dashboard.umkm.categories.index'),
-    route('dashboard.umkm.images.index'),
-]],
-['name' => 'Kategori', 'path' => route('dashboard.umkm.categories.index')],
-['name' => 'Image', 'path' => route('dashboard.umkm.images.index')],
+                    route('dashboard.umkm.categories.index'),
+                    route('dashboard.umkm.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.umkm.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.umkm.images.index')],
+                ],
+            ],
+            [
+                'icon' => 'forms',
+                'name' => 'Kelola Kegiatan',
+                'subItems' => [
+                    ['name' => 'Aktifitas', 'path' => route('dashboard.activity.index'), 'except' => [
+                    route('dashboard.activity.categories.index'),
+                    route('dashboard.activity.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.activity.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.activity.images.index')],
+                ],
+            ],
+            [
+                'icon' => 'tables',
+                'name' => 'Kelola Fasilitas',
+                'subItems' => [
+                    ['name' => 'Fasilitas', 'path' => route('dashboard.facility.index'), 'except' => [
+                    route('dashboard.facility.categories.index'),
+                    route('dashboard.facility.images.index'),
+                ]],
+                ['name' => 'Kategori', 'path' => route('dashboard.facility.categories.index')],
+                ['name' => 'Image', 'path' => route('dashboard.facility.images.index')],
+                ],
+            ],
+            [
+                'icon' => 'user-profile',
+                'name' => 'Kelola Pejabat',
+                'subItems' => [
+                    ['name' => 'Struktural', 'path' => route('dashboard.structural.index'), 'except' => [
+
+                ]],
+                // ['name' => 'Pejabat', 'path' => route('dashboard.structural.categories.index')],
                 ],
             ],
 
             [
-                'icon' => 'forms',
-                'name' => 'Kelola Fasilitas',
-                'path' => '/dashboard/fasilitas',
-            ],
-            [
-                'icon' => 'maps',
-                'name' => 'Kelola Profil',
-                'path' => '',
-            ],
-            [
-                'icon' => 'calendar',
-                'name' => 'Kelola Kegiatan',
-                'path' => '',
+                'icon' => 'layout',
+                'name' => 'Kelola Gallery',
+                'path' => route('dashboard.gallery.index'),
             ],
         ];
     }

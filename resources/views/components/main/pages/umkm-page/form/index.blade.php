@@ -119,10 +119,12 @@
             @enderror
 
             @if ($isEdit && $umkm->images->count())
+                @php $placeholder = asset('assets/images/logo/placeholder.jpeg'); @endphp
                 <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     @foreach ($umkm->images as $img)
                         <div class="rounded border border-gray-200 p-2 text-center dark:border-gray-700">
-                            <img src="{{ asset('storage/' . $img->image) }}"
+                            <img src="{{ $img->image ? asset('storage/' . $img->image) : $placeholder }}"
+                                onerror="this.onerror=null;this.src='{{ $placeholder }}';"
                                 class="mb-2 h-24 w-full rounded object-cover" alt="">
                             <label
                                 class="flex cursor-pointer items-center justify-center gap-1.5 text-xs font-bold text-red-500">

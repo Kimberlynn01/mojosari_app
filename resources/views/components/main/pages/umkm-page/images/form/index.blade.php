@@ -1,6 +1,9 @@
 @props(['umkm'])
 
-@php $error = 'mt-1 text-xs text-red-500'; @endphp
+@php
+    $error = 'mt-1 text-xs text-red-500';
+    $placeholder = asset('assets/images/logo/placeholder.jpeg');
+@endphp
 
 @if ($errors->any())
     <x-main.pages.alert type="error" title="Validasi gagal" message="Periksa kembali isian berikut:" class="mb-5">
@@ -29,7 +32,8 @@
                     @foreach ($umkm->images as $img)
                         <label
                             class="block cursor-pointer rounded-lg border border-gray-200 p-2 text-center dark:border-gray-700">
-                            <img src="{{ asset('storage/' . $img->image) }}" alt=""
+                            <img src="{{ $img->image ? asset('storage/' . $img->image) : $placeholder }}"
+                                onerror="this.onerror=null;this.src='{{ $placeholder }}';" alt="{{ $umkm->name }}"
                                 class="mb-2 h-28 w-full rounded object-cover">
                             <span class="flex items-center justify-center gap-1.5 text-xs font-bold text-red-500">
                                 <input type="checkbox" name="deleted_images[]" value="{{ $img->id }}"

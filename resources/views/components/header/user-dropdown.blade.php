@@ -18,7 +18,7 @@
 
         <x-ui.dropdown-menu.separator />
 
-        <x-ui.dropdown-menu.item to="/profile">
+        <x-ui.dropdown-menu.item to="{{ route('dashboard.profile.index') }}">
             <x-svg.user-circle class="size-6" />
             {{ __('userDropdown.editProfile') }}
         </x-ui.dropdown-menu.item>

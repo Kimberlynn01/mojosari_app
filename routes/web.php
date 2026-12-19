@@ -5,11 +5,18 @@ use App\Http\Controllers\Dashboard\ActivityCategoriesController;
 use App\Http\Controllers\Dashboard\ActivityController;
 use App\Http\Controllers\Dashboard\ActivityImagesController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\FacilityController;
 use App\Http\Controllers\Dashboard\UMKMController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\Dashboard\UMKMCategoriesController;
 use App\Http\Controllers\Dashboard\UMKMImagesController;
+use App\Http\Controllers\Dashboard\FacilityCategoriesController;
+use App\Http\Controllers\Dashboard\FacilityImagesController;
+use App\Http\Controllers\Dashboard\GalleryController;
+use App\Http\Controllers\Dashboard\InsitutionController;
+use App\Http\Controllers\Dashboard\ProfileController;
+use Symfony\Component\HttpKernel\Profiler\Profile;
 
 /*
 |--------------------------------------------------------------------------
@@ -88,9 +95,60 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
 
 
     // Facility Page
-    // Contributor Page
-    // Government Page
+    Route::prefix('facility')->name('facility.')->group(function() {
+        Route::get('/', [FacilityController::class, 'index'])->name('index');
+        Route::get('datatable', [FacilityController::class, 'datatable'])->name('datatable');
+        Route::get('create', [FacilityController::class, 'create'])->name('create');
+        Route::post('store', [FacilityController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [FacilityController::class, 'edit'])->name('edit');
+        Route::patch('update/{id}', [FacilityController::class, 'update'])->name('update');
+        Route::delete('delete', [FacilityController::class, 'delete'])->name('delete');
+
+        Route::prefix('categories')->name('categories.')->group(function() {
+            Route::get('/', [FacilityCategoriesController::class, 'categories'])->name('index');
+            Route::get('datatable', [FacilityCategoriesController::class, 'categoriesDatatable'])->name('datatable');
+            Route::get('create', [FacilityCategoriesController::class, 'categoriesCreate'])->name('create');
+            Route::post('store', [FacilityCategoriesController::class, 'categoriesStore'])->name('store');
+            Route::get('edit/{id}', [FacilityCategoriesController::class, 'categoriesEdit'])->name('edit');
+            Route::patch('update/{id}', [FacilityCategoriesController::class, 'categoriesUpdate'])->name('update');
+            Route::delete('delete', [FacilityCategoriesController::class, 'categoriesDelete'])->name('delete');
+        });
+
+        Route::prefix('images')->name('images.')->group(function() {
+            Route::get('/', [FacilityImagesController::class, 'images'])->name('index');
+            Route::get('datatable', [FacilityImagesController::class, 'imagesDatatable'])->name('datatable');
+            Route::get('edit/{id}', [FacilityImagesController::class, 'imagesEdit'])->name('edit');
+            Route::patch('update/{id}', [FacilityImagesController::class, 'imagesUpdate'])->name('update');
+        });
+    });
+
+    // Institution Page
+    Route::prefix('struktural')->name('structural.')->group(function () {
+        Route::get('/', [InsitutionController::class, 'index'])->name('index');
+        Route::get('/datatable', [InsitutionController::class, 'datatable'])->name('datatable');
+        Route::get('/create', [InsitutionController::class, 'create'])->name('create');
+        Route::post('/store', [InsitutionController::class, 'store'])->name('store');
+        Route::get('/edit/{id}', [InsitutionController::class, 'edit'])->name('edit');
+        Route::patch('/update/{id}', [InsitutionController::class, 'update'])->name('update');
+        Route::delete('/delete', [InsitutionController::class, 'delete'])->name('delete');
+    });
+
+
     // Gallery Page
+    Route::prefix('gallery')->name('gallery.')->group(function() {
+        Route::get('/', [GalleryController::class, 'index'])->name('index');
+        Route::get('datatable', [GalleryController::class, 'datatable'])->name('datatable');
+        Route::get('create', [GalleryController::class, 'create'])->name('create');
+        Route::post('store', [GalleryController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [GalleryController::class, 'edit'])->name('edit');
+        Route::patch('update/{id}', [GalleryController::class, 'update'])->name('update');
+        Route::delete('delete', [GalleryController::class, 'delete'])->name('delete');
+    });
+
+    // User Profile
+    Route::prefix('/profile')->name('profile.')->group(function() {
+        Route::get('/', [ProfileController::class, 'index'])->name('index');
+    });
 
 
     Route::post('/logout', [AuthController::class, "logout"])->name('logout');
