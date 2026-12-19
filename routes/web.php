@@ -42,6 +42,13 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
 // Route For Guest
 
 Route::prefix('/')->middleware('guest')->name('guest.')->group(function () {
+    Route::view('/profil', 'landing.profil')->name('profil');
+    Route::view('/potensi', 'landing.potensi')->name('potensi');
+    Route::get('/umkm', [GuestController::class, 'umkm'])->name('umkm');
+    Route::get('/kegiatan', [GuestController::class, 'kegiatan'])->name('kegiatan');
+    Route::get('/fasilitas', [GuestController::class, 'fasilitas'])->name('fasilitas');
+    Route::get('/galeri', [GuestController::class, 'galeri'])->name('galeri');
+
     // 404
     Route::fallback(function () {
         return view('pages.errors.error-404');

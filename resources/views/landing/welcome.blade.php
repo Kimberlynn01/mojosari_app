@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal digital Mojosari. Kenali profil, potensi, kegiatan, dan cerita masyarakat.">
+    <meta name="description" content="Portal digital Padukuhan Mojosari. Kenali profil, potensi, kegiatan, dan cerita masyarakat.">
     <meta name="theme-color" content="#071914">
-    <title>Portal Padukuhan Mojosari</title>
+    <title>Website Resmi Padukuhan Mojosari</title>
     <script>
         const savedTheme = localStorage.getItem("mojosari-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
@@ -158,9 +158,23 @@
             font-weight: 500;
         }
 
+        .portal-links a:not(.portal-admin) {
+            border: 1px solid transparent;
+            border-radius: 9px;
+            transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+        }
+
         .portal-links a:not(.portal-admin):hover,
-        .portal-links a[aria-current="page"] {
-            color: var(--green);
+        .portal-links a:not(.portal-admin):focus-visible {
+            transform: translateY(-2px);
+            border-color: rgb(40 199 132 / 24%);
+            background: rgb(40 199 132 / 9%);
+            color: var(--lime);
+        }
+
+        .portal-links a:not(.portal-admin):active {
+            transform: translateY(0) scale(.96);
+            background: rgb(40 199 132 / 18%);
         }
 
         .portal-admin {
@@ -662,6 +676,13 @@
             background-size: cover;
         }
 
+        .portal-card-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .portal-card-image-umkm {
             background-image: linear-gradient(0deg, rgb(7 25 20 / 30%), transparent), url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80");
         }
@@ -739,6 +760,110 @@
 
         .portal-card-link:hover svg {
             transform: translateX(3px);
+        }
+
+        .portal-card-button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .portal-card-button:focus-visible {
+            border-radius: 3px;
+            outline: 2px solid var(--green);
+            outline-offset: 4px;
+        }
+
+        .portal-detail-dialog {
+            position: fixed;
+            inset: 50% auto auto 50%;
+            width: min(820px, calc(100% - 32px));
+            max-height: min(760px, calc(100% - 32px));
+            margin: 0;
+            padding: 0;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 28px 90px rgb(0 0 0 / 45%);
+            transform: translate(-50%, -50%);
+        }
+
+        .portal-detail-dialog::backdrop {
+            background: rgb(0 0 0 / 72%);
+            backdrop-filter: blur(5px);
+        }
+
+        .portal-detail-dialog-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .portal-detail-dialog-image {
+            width: 100%;
+            height: clamp(200px, 34vh, 300px);
+            background: var(--surface-raised);
+            object-fit: cover;
+        }
+
+        .portal-detail-dialog-body {
+            width: 100%;
+            padding: 36px 40px;
+            text-align: center;
+        }
+
+        .portal-detail-dialog-close {
+            position: absolute;
+            z-index: 1;
+            top: 14px;
+            right: 14px;
+            display: grid;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .portal-detail-dialog-close:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .portal-detail-dialog-close svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .portal-detail-dialog-label {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .portal-detail-dialog-title {
+            margin: 10px 0 12px;
+            font-size: clamp(24px, 3vw, 34px);
+            letter-spacing: -.04em;
+        }
+
+        .portal-detail-dialog-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
         }
 
         .portal-news {
@@ -945,7 +1070,7 @@
 
         .portal-footer-main {
             display: grid;
-            grid-template-columns: 1.5fr .8fr .8fr 1fr;
+            grid-template-columns: 1.5fr repeat(4, minmax(0, .8fr));
             gap: 42px;
             padding-top: 58px;
             padding-bottom: 48px;
@@ -1030,6 +1155,13 @@
             color: #9aaba0;
             font-size: 12px;
             transition: color .2s ease;
+        }
+
+        .portal-footer-contact-item {
+            color: #9aaba0;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .portal-footer-list a:hover,
@@ -1397,6 +1529,15 @@
                 height: 220px;
             }
 
+            .portal-detail-dialog-image {
+                height: min(34vh, 250px);
+                min-height: 180px;
+            }
+
+            .portal-detail-dialog-body {
+                padding: 32px 24px 24px;
+            }
+
             .portal-news {
                 grid-template-columns: 1fr;
                 gap: 24px;
@@ -1457,24 +1598,23 @@
             </div>
         </div>
         <nav class="portal-nav portal-shell" aria-label="Navigasi utama">
-            <a class="portal-brand" href="#beranda" aria-label="Portal Mojosari, kembali ke beranda">
+            <a class="portal-brand" href="{{ route('guest.index') }}" aria-label="Portal Mojosari, kembali ke beranda">
                 <span class="portal-brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 19c4-5 7-7 11-8M9 19c2-3 5-5 10-6M5 10c3 0 5 1 7 3M10 5c0 3 1 5 3 7" />
                         <path d="M14 4c3 1 5 3 6 6-3 0-5-1-7-3" />
                     </svg>
                 </span>
-                <span>Padukuhan Mojosari<small>INFORMASI MASYARAKAT</small></span>
+                <span>Padukuhan Mojosari<small>Hargosari, Tanjungsari, Gunungkidul</small></span>
             </a>
 
             <div class="portal-links">
-                <a href="#beranda" aria-current="page">Beranda</a>
-                <a href="#profil">Profil</a>
-                <a href="#potensi">Potensi</a>
-                <a href="#umkm">UMKM</a>
-                <a href="#fasilitas">Fasilitas</a>
-                <a href="#galeri">Galeri</a>
-                <a href="#kontak">Kontak</a>
+                <a href="{{ route('guest.index') }}" aria-current="page">Beranda</a>
+                <a href="{{ route('guest.profil') }}">Profil</a>
+                <a href="{{ route('guest.umkm') }}">UMKM</a>
+                <a href="{{ route('guest.fasilitas') }}">Fasilitas</a>
+                <a href="{{ route('guest.kegiatan') }}">Kegiatan</a>
+                <a href="{{ route('guest.galeri') }}">Galeri</a>
                 <button class="portal-theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode terang" title="Aktifkan mode terang" aria-pressed="false">
                     <svg class="portal-theme-toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="4" />
@@ -1510,14 +1650,13 @@
                         </svg>
                     </summary>
                     <div class="portal-mobile-panel">
-                        <span class="portal-mobile-panel-label">Jelajahi Mojosari</span>
-                        <a href="#beranda">Beranda</a>
-                        <a href="#profil">Profil</a>
-                        <a href="#potensi">Potensi</a>
-                        <a href="#umkm">UMKM</a>
-                        <a href="#fasilitas">Fasilitas</a>
-                        <a href="#galeri">Galeri</a>
-                        <a href="#kontak">Kontak</a>
+                        <span class="portal-mobile-panel-label">Jelajahi Padukuhan Mojosari</span>
+                        <a href="{{ route('guest.index') }}">Beranda</a>
+                        <a href="{{ route('guest.profil') }}">Profil</a>
+                        <a href="{{ route('guest.umkm') }}">UMKM</a>
+                        <a href="{{ route('guest.fasilitas') }}">Fasilitas</a>
+                        <a href="{{ route('guest.kegiatan') }}">Kegiatan</a>
+                        <a href="{{ route('guest.galeri') }}">Galeri</a>
                         <a class="portal-mobile-admin" href="{{ route('guest.auth.login') }}">Masuk Admin</a>
                     </div>
                 </details>
@@ -1535,12 +1674,12 @@
                     </svg>
                     Selamat datang di portal digital
                 </p>
-                <h1 id="hero-title">Mojosari <span>Bersama</span></h1>
+                <h1 id="hero-title">Mojosari <span>Unggul</span></h1>
                 <p class="portal-hero-copy">
                     Mengenal potensi, kehidupan, dan kegiatan masyarakat Mojosari. Temukan cerita yang tumbuh dari kebersamaan.
                 </p>
                 <div class="portal-hero-actions">
-                    <a class="portal-button" href="#profil">
+                    <a class="portal-button" href="{{ route('guest.profil') }}">
                         Jelajahi Profil
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14M13 6l6 6-6 6" />
@@ -1633,13 +1772,15 @@
                 </div>
                 <div class="portal-cards">
                     <article class="portal-card scroll-reveal">
-                        <div class="portal-card-image portal-card-image-umkm" role="img" aria-label="Ilustrasi usaha lokal"></div>
+                        <div class="portal-card-image portal-card-image-umkm">
+                            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ilustrasi aktivitas usaha lokal" loading="lazy">
+                        </div>
                         <div class="portal-card-body">
                             <span class="portal-card-label">Ekonomi warga</span>
                             <h3>UMKM lokal</h3>
                             <p>Kenali usaha dan produk warga yang menjadi bagian dari potensi ekonomi Mojosari.</p>
-                            <a class="portal-card-link" href="#umkm">
-                                Jelajahi UMKM
+                            <button class="portal-card-link portal-card-button" type="button" data-potential-detail data-description="Usaha warga menjadi bagian penting dari potensi ekonomi Mojosari. Melalui pengenalan produk dan layanan lokal, masyarakat dapat lebih mudah menemukan serta mendukung karya pelaku usaha di lingkungan sekitar.">
+                                Lihat selengkapnya
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                 </svg>
@@ -1647,21 +1788,31 @@
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
-                        <div class="portal-card-image portal-card-image-kegiatan" role="img" aria-label="Ilustrasi kebersamaan masyarakat"></div>
+                        <div class="portal-card-image portal-card-image-kegiatan">
+                            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ilustrasi kebersamaan masyarakat" loading="lazy">
+                        </div>
                         <div class="portal-card-body">
                             <span class="portal-card-label">Kebersamaan</span>
                             <h3>Kegiatan warga</h3>
                             <p>Ruang untuk berbagi aktivitas, cerita, dan kebersamaan di lingkungan masyarakat.</p>
+                            <button class="portal-card-link portal-card-button" type="button" data-potential-detail data-description="Berbagai kegiatan warga menjadi ruang untuk mempererat kebersamaan, gotong royong, dan partisipasi masyarakat. Dokumentasi dan informasi kegiatan dapat membantu warga mengikuti aktivitas di lingkungan.">
+                                Lihat selengkapnya
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
-                        <div class="portal-card-image portal-card-image-fasilitas" role="img" aria-label="Ilustrasi ruang fasilitas bersama"></div>
+                        <div class="portal-card-image portal-card-image-fasilitas">
+                            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ilustrasi ruang fasilitas bersama" loading="lazy">
+                        </div>
                         <div class="portal-card-body">
                             <span class="portal-card-label">Ruang bersama</span>
                             <h3>Fasilitas umum</h3>
                             <p>Informasi fasilitas yang mendukung kebutuhan dan kegiatan masyarakat Mojosari.</p>
-                            <a class="portal-card-link" href="#fasilitas">
-                                Lihat fasilitas
+                            <button class="portal-card-link portal-card-button" type="button" data-potential-detail data-description="Fasilitas umum mendukung kebutuhan dan kegiatan masyarakat. Informasi fasilitas membantu warga mengenali sarana yang tersedia dan perannya dalam kehidupan bersama.">
+                                Lihat selengkapnya
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                 </svg>
@@ -1669,6 +1820,21 @@
                         </div>
                     </article>
                 </div>
+                <dialog class="portal-detail-dialog" aria-labelledby="potential-dialog-title" aria-describedby="potential-dialog-description">
+                    <button class="portal-detail-dialog-close" type="button" data-potential-dialog-close aria-label="Tutup detail">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                    <div class="portal-detail-dialog-content">
+                        <img class="portal-detail-dialog-image" data-potential-dialog-image src="" alt="">
+                        <div class="portal-detail-dialog-body">
+                            <span class="portal-detail-dialog-label" data-potential-dialog-label></span>
+                            <h3 class="portal-detail-dialog-title" id="potential-dialog-title" data-potential-dialog-title></h3>
+                            <p class="portal-detail-dialog-description" id="potential-dialog-description" data-potential-dialog-description></p>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </section>
 
@@ -1677,7 +1843,7 @@
                 <div class="portal-section-heading">
                     <p class="portal-kicker">Ekonomi masyarakat</p>
                     <h2 id="umkm-title">UMKM Mojosari</h2>
-                    <p>Ruang untuk mengenal profil usaha, produk, dan informasi usaha warga. Konten akan ditampilkan setelah dipublikasikan oleh pengelola.</p>
+                    <p>Ruang untuk mengenal profil usaha, produk, dan informasi usaha warga.</p>
                 </div>
                 <div class="portal-cards">
                     <article class="portal-card scroll-reveal">
@@ -1686,6 +1852,12 @@
                             <span class="portal-card-label">Profil usaha</span>
                             <h3>Pelaku UMKM</h3>
                             <p>Kenali profil dan cerita para pelaku usaha di Mojosari.</p>
+                            <a class="portal-card-link" href="{{ route('guest.umkm') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
@@ -1694,6 +1866,12 @@
                             <span class="portal-card-label">Karya warga</span>
                             <h3>Produk lokal</h3>
                             <p>Jelajahi produk dan hasil karya yang ditawarkan oleh UMKM.</p>
+                            <a class="portal-card-link" href="{{ route('guest.umkm') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
@@ -1702,6 +1880,12 @@
                             <span class="portal-card-label">Informasi usaha</span>
                             <h3>Lokasi & informasi</h3>
                             <p>Temukan alamat dan informasi usaha setelah tersedia di direktori.</p>
+                            <a class="portal-card-link" href="{{ route('guest.umkm') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                 </div>
@@ -1722,6 +1906,12 @@
                             <span class="portal-card-label">Direktori fasilitas</span>
                             <h3>Fasilitas umum</h3>
                             <p>Informasi fasilitas umum di Mojosari akan ditampilkan di sini setelah diterbitkan oleh pengelola.</p>
+                            <a class="portal-card-link" href="{{ route('guest.fasilitas') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
@@ -1730,6 +1920,12 @@
                             <span class="portal-card-label">Lokasi & akses</span>
                             <h3>Temukan lokasi</h3>
                             <p>Alamat dan informasi lokasi fasilitas akan tersedia setelah data dipublikasikan.</p>
+                            <a class="portal-card-link" href="{{ route('guest.fasilitas') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
@@ -1738,6 +1934,12 @@
                             <span class="portal-card-label">Dokumentasi</span>
                             <h3>Galeri fasilitas</h3>
                             <p>Foto dan dokumentasi fasilitas akan ditampilkan setelah diunggah oleh pengelola.</p>
+                            <a class="portal-card-link" href="{{ route('guest.fasilitas') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
                         </div>
                     </article>
                     <article class="portal-card scroll-reveal">
@@ -1746,6 +1948,48 @@
                             <span class="portal-card-label">Informasi umum</span>
                             <h3>Detail fasilitas</h3>
                             <p>Keterangan tambahan tentang fasilitas akan tersedia setelah datanya dipublikasikan.</p>
+                            <a class="portal-card-link" href="{{ route('guest.fasilitas') }}">
+                                Lihat detail
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="portal-section portal-section-alt" id="kegiatan" aria-labelledby="activity-title">
+            <div class="portal-shell">
+                <div class="portal-section-heading">
+                    <p class="portal-kicker">Kebersamaan warga</p>
+                    <h2 id="activity-title">Kegiatan Mojosari</h2>
+                    <p>Ruang untuk berbagi agenda dan dokumentasi kegiatan masyarakat. Informasi akan diperbarui setelah tersedia dari pengelola.</p>
+                </div>
+                <div class="portal-cards">
+                    <article class="portal-card scroll-reveal">
+                        <div class="portal-card-image portal-card-image-kegiatan" role="img" aria-label="Ilustrasi kegiatan gotong royong"></div>
+                        <div class="portal-card-body">
+                            <span class="portal-card-label">Lingkungan</span>
+                            <h3>Gotong royong</h3>
+                            <p>Agenda kerja bakti dan kegiatan bersama untuk menjaga lingkungan.</p>
+                        </div>
+                    </article>
+                    <article class="portal-card scroll-reveal">
+                        <div class="portal-card-image portal-card-image-fasilitas" role="img" aria-label="Ilustrasi kegiatan sosial masyarakat"></div>
+                        <div class="portal-card-body">
+                            <span class="portal-card-label">Kemasyarakatan</span>
+                            <h3>Kegiatan sosial</h3>
+                            <p>Informasi pertemuan warga, kegiatan sosial, dan kebersamaan lingkungan.</p>
+                        </div>
+                    </article>
+                    <article class="portal-card scroll-reveal">
+                        <div class="portal-card-image portal-card-image-umkm" role="img" aria-label="Ilustrasi kegiatan budaya lokal"></div>
+                        <div class="portal-card-body">
+                            <span class="portal-card-label">Budaya lokal</span>
+                            <h3>Kegiatan budaya</h3>
+                            <p>Ruang untuk mengenal agenda budaya dan perayaan masyarakat Mojosari.</p>
                         </div>
                     </article>
                 </div>
@@ -1805,24 +2049,6 @@
                 </div>
             </div>
         </section>
-
-        <section class="portal-section portal-section-alt" id="kontak" aria-labelledby="contact-title">
-            <div class="portal-shell">
-                <div class="portal-contact scroll-reveal">
-                    <div>
-                        <p class="portal-kicker">Mari terhubung</p>
-                        <h2 id="contact-title">Punya informasi atau cerita untuk Mojosari?</h2>
-                        <p>Pengelola dapat memperbarui informasi portal melalui halaman admin.</p>
-                    </div>
-                    <a class="portal-button" href="{{ route('guest.auth.login') }}">
-                        Masuk Admin
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="portal-footer">
@@ -1836,7 +2062,7 @@
                                 <path d="M14 4c3 1 5 3 6 6-3 0-5-1-7-3" />
                             </svg>
                         </span>
-                        <span>MOJOSARI<small>PORTAL DIGITAL</small></span>
+                        <span>Padukuhan Mojosari<small>PORTAL DIGITAL</small></span>
                     </a>
                     <p>Ruang informasi untuk mengenal potensi, kegiatan, dan cerita masyarakat Mojosari.</p>
                     <span class="portal-footer-tag">
@@ -1851,20 +2077,20 @@
                 <div>
                     <h2 class="portal-footer-heading">Jelajahi</h2>
                     <ul class="portal-footer-list">
-                        <li><a href="#profil">Profil Mojosari</a></li>
-                        <li><a href="#potensi">Potensi lokal</a></li>
-                        <li><a href="#umkm">UMKM</a></li>
-                        <li><a href="#fasilitas">Fasilitas</a></li>
-                        <li><a href="#galeri">Galeri</a></li>
+                        <li><a href="{{ route('guest.profil') }}">Profil Mojosari</a></li>
+                        <li><a href="{{ route('guest.umkm') }}">UMKM</a></li>
+                        <li><a href="{{ route('guest.fasilitas') }}">Fasilitas</a></li>
+                        <li><a href="{{ route('guest.kegiatan') }}">Kegiatan</a></li>
+                        <li><a href="{{ route('guest.galeri') }}">Galeri</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h2 class="portal-footer-heading">Navigasi</h2>
                     <ul class="portal-footer-list">
-                        <li><a href="#beranda">Beranda</a></li>
-                        <li><a href="#profil">Tentang Mojosari</a></li>
-                        <li><a href="#potensi">Usaha warga</a></li>
+                        <li><a href="{{ route('guest.index') }}">Beranda</a></li>
+                        <li><a href="{{ route('guest.profil') }}">Tentang Mojosari</a></li>
+                        <li><a href="{{ route('guest.umkm') }}">Usaha warga</a></li>
                         <li><a href="#kontak">Hubungi pengelola</a></li>
                     </ul>
                 </div>
@@ -1880,20 +2106,28 @@
                         Masuk Admin
                     </a>
                 </div>
+
+                <div>
+                    <h2 class="portal-footer-heading">Kontak</h2>
+                    <ul class="portal-footer-list">
+                        <li><span class="portal-footer-contact-item">Telepon: 08xx-xxxx-xxxx</span></li>
+                        <li><span class="portal-footer-contact-item">Email: email@contoh.com</span></li>
+                    </ul>
+                </div>
             </div>
 
-            <section class="portal-footer-map" aria-labelledby="footer-map-title">
+            <section class="portal-footer-map" id="kontak" aria-labelledby="footer-map-title">
                 <div class="portal-footer-map-frame">
                     <iframe
-                        title="Peta wilayah Padukuhan Mojosari"
-                        src="https://www.google.com/maps?q=Kelurahan%20Hargosari%2C%20Tanjungsari%2C%20Gunungkidul&ll=-8.0532506%2C110.6258312&z=15&output=embed"
+                        title="Peta Kelurahan Hargosari, Tanjungsari"
+                        src="https://www.google.com/maps?q=Hargosari%2C%20Kec.%20Tanjungsari%2C%20Kabupaten%20Gunungkidul%2C%20Daerah%20Istimewa%20Yogyakarta&z=15&output=embed"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                         allowfullscreen>
                     </iframe>
                 </div>
                 <div class="portal-footer-location">
-                    <h2 class="portal-footer-heading" id="footer-map-title">Wilayah Mojosari</h2>
+                    <h2 class="portal-footer-heading" id="footer-map-title">Wilayah Hargosari</h2>
                     <p class="portal-footer-location-address">
                         <strong>Padukuhan Mojosari</strong>
                         Kalurahan Hargosari, Kapanewon Tanjungsari, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta
@@ -1904,7 +2138,6 @@
                         rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z" />
-                            <circle cx="12" cy="10" r="2.3" />
                         </svg>
                         Buka di Google Maps
                     </a>
@@ -1912,9 +2145,8 @@
             </section>
 
             <div class="portal-footer-bottom">
-                <p>&copy; {{ date('Y') }} Portal Mojosari. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} Portal Padukuhan Mojosari. Seluruh hak cipta dilindungi.</p>
                 <div class="portal-footer-bottom-links">
-                    <a href="#kontak">Hubungi pengelola</a>
                     <a class="portal-back-to-top" href="#beranda">
                         Kembali ke atas
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1962,6 +2194,35 @@
         });
 
         applyTheme(themeRoot.dataset.theme, false);
+
+        const potentialDialog = document.querySelector(".portal-detail-dialog");
+        if (potentialDialog) {
+            const dialogImage = potentialDialog.querySelector("[data-potential-dialog-image]");
+            const dialogLabel = potentialDialog.querySelector("[data-potential-dialog-label]");
+            const dialogTitle = potentialDialog.querySelector("[data-potential-dialog-title]");
+            const dialogDescription = potentialDialog.querySelector("[data-potential-dialog-description]");
+            const closeDialogButton = potentialDialog.querySelector("[data-potential-dialog-close]");
+
+            document.querySelectorAll("[data-potential-detail]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const card = button.closest(".portal-card");
+                    const image = card.querySelector(".portal-card-image img");
+                    dialogImage.src = image.src;
+                    dialogImage.alt = image.alt;
+                    dialogLabel.textContent = card.querySelector(".portal-card-label").textContent;
+                    dialogTitle.textContent = card.querySelector("h3").textContent;
+                    dialogDescription.textContent = button.dataset.description;
+                    potentialDialog.showModal();
+                });
+            });
+
+            closeDialogButton.addEventListener("click", () => potentialDialog.close());
+            potentialDialog.addEventListener("click", (event) => {
+                if (event.target === potentialDialog) {
+                    potentialDialog.close();
+                }
+            });
+        }
 
         const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const hero = document.querySelector(".portal-hero");
