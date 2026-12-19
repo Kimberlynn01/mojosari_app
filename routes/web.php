@@ -146,9 +146,12 @@ Route::prefix('dashboard')->middleware('auth')->name('dashboard.')->group(functi
     });
 
     // User Profile
-    Route::prefix('/profile')->name('profile.')->group(function() {
-        Route::get('/', [ProfileController::class, 'index'])->name('index');
-    });
+    Route::prefix('/profile')->name('profile.')->group(function () {
+    Route::get('/', [ProfileController::class, 'index'])->name('index');
+    Route::patch('/update', [ProfileController::class, 'update'])->name('update');
+    Route::patch('/password', [ProfileController::class, 'updatePassword'])->name('password');
+    Route::delete('/destroy', [ProfileController::class, 'destroy'])->name('destroy');
+});
 
 
     Route::post('/logout', [AuthController::class, "logout"])->name('logout');
